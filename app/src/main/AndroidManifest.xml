@@ -1,0 +1,34 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+    <application android:name=".MiloApplication" android:label="MILO FINANZAS"
+        android:icon="@drawable/milo_launcher"
+        android:allowBackup="false" android:fullBackupContent="false" android:usesCleartextTraffic="false"
+        android:dataExtractionRules="@xml/milo_data_extraction"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <service android:name=".planning.PlanAlertJob"
+            android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+        <service android:name=".automation.FinancialNotificationListener"
+            android:label="MILO FINANZAS · Detección financiera"
+            android:exported="false" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
